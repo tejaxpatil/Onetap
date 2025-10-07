@@ -1,0 +1,81 @@
+/* src/App.css */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Firebase Dark Theme Color Palette */
+:root {
+  --bg-dark-primary: #202124;    /* Main background */
+  --bg-dark-surface: #282A2D;   /* Card and header background */
+  --text-primary: #E8EAED;       /* Primary text color */
+  --text-secondary: #DADCE0;     /* Slightly dimmer text */
+  --accent-yellow: #FFCA28;     /* For highlights and active states */
+  --accent-orange: #FFA000;
+  --border-color: #3C4043;
+}
+
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--bg-dark-primary);
+  color: var(--text-primary);
+}
+
+.App {
+  text-align: center;
+}
+
+.App-header {
+  background-color: var(--bg-dark-surface);
+  padding: 15px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.App-header h1 {
+  font-size: 1.5em;
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.App-header nav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-button:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-primary);
+}
+
+.nav-button.active {
+  background-color: var(--accent-yellow);
+  color: #000000; /* Black text on the yellow button */
+}
+
+.App-content {
+  padding: 24px;
+}
+
+/* For Skeleton Loaders to look good on a dark theme */
+.react-loading-skeleton {
+  --base-color: var(--bg-dark-surface) !important;
+  --highlight-color: #3c4043 !important;
+}

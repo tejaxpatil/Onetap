@@ -1,0 +1,101 @@
+/* src/components/Weather.css */
+
+.weather-card {
+  background: linear-gradient(135deg, #6dd5ed, #2193b0);
+  color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  max-width: 450px;
+  margin: auto;
+  text-align: center;
+}
+
+.search-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.search-bar input {
+  flex-grow: 1;
+  padding: 12px 15px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  background-color: rgba(255, 255, 255, 0.2);
+  color: white;
+  outline: none;
+}
+
+.search-bar input::placeholder {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.search-bar button {
+  background-color: #ffffff;
+  color: #2193b0;
+  border: none;
+  padding: 0 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+}
+
+.search-bar button:hover {
+  background-color: #f0f0f0;
+}
+
+.weather-info h3 {
+  font-size: 2em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.weather-details {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 0;
+}
+
+.weather-details img {
+  width: 100px;
+  height: 100px;
+}
+
+.temperature {
+  font-size: 5em;
+  font-weight: 600;
+  margin: 0 15px;
+  line-height: 1;
+}
+
+.description {
+  font-size: 1.5em;
+  text-transform: capitalize;
+}
+
+.extra-details {
+  margin-top: 30px;
+  display: flex;
+  justify-content: space-around;
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 15px;
+}
+
+.extra-details p {
+  margin: 0;
+  font-size: 1em;
+}
+
+.error {
+  color: #ffdddd;
+  font-weight: bold;
+  background-color: rgba(255, 0, 0, 0.2);
+  padding: 10px;
+  border-radius: 10px;
+}
