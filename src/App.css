@@ -79,3 +79,23 @@ body {
   --base-color: var(--bg-dark-surface) !important;
   --highlight-color: #3c4043 !important;
 }
+.cart-nav-button {
+  position: relative; /* Needed for the badge positioning */
+}
+
+.cart-badge {
+  position: absolute;
+  top: 2px;
+  right: -5px; /* Positioned slightly outside the button */
+  background-color: #dc3545;
+  color: white;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  border: 2px solid var(--bg-dark-surface); /* Creates separation from icon */
+}

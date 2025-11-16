@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
-import Skeleton from 'react-loading-skeleton'; // 1. Import Skeleton
+import Skeleton from 'react-loading-skeleton';
 import './News.css';
 
 const News = () => {
@@ -10,15 +10,18 @@ const News = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const apiKey = process.env.REACT_APP_GNEWS_API_KEY; // Make sure your GNews key is here
+  const apiKey = process.env.REACT_APP_MEDIASTACK_API_KEY;
 
   useEffect(() => {
-    const apiUrl = `https://gnews.io/api/v4/top-headlines?lang=en&country=in&token=${apiKey}`;
+    // MediaStack API URL. Note: Free plan is HTTP only.
+    const apiUrl = `http://api.mediastack.com/v1/news?access_key=${apiKey}&countries=in&limit=20`;
 
     axios.get(apiUrl)
       .then(response => {
-        if (response.data.articles) {
-          setArticles(response.data.articles);
+        if (response.data && response.data.data) {
+          // Filter out articles without images
+          const filteredArticles = response.data.data.filter(article => article.image);
+          setArticles(filteredArticles);
         } else {
           setError("Could not fetch news articles.");
         }
@@ -26,12 +29,11 @@ const News = () => {
       })
       .catch(err => {
         console.error("Error fetching the news data:", err);
-        setError(err.response?.data?.errors[0] || "An error occurred.");
+        setError(err.response?.data?.error?.message || "An error occurred.");
         setLoading(false);
       });
   }, [apiKey]);
 
-  // 2. This is our new loading state UI
   if (loading) {
     return (
       <div className="news-container">
@@ -51,7 +53,6 @@ const News = () => {
     return <div className="error">{error}</div>;
   }
 
-  // This is the original UI for when loading is false
   return (
     <div className="news-container">
       {articles.map(article => (
