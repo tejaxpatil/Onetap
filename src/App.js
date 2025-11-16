@@ -188,8 +188,8 @@
 
 
 // src/App.js
+// src/App.js
 
-import { CartProvider } from './context/CartContext';
 import React, { useState, useEffect } from 'react';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, signOut } from "firebase/auth";
@@ -201,6 +201,7 @@ import 'react-loading-skeleton/dist/skeleton.css';
 import Login from './components/Login';
 import { FaNewspaper, FaStore, FaCloudSun, FaUtensils, FaSignOutAlt, FaListCheck, FaMapMarkedAlt, FaUserCircle, FaHome, FaShoppingCart } from 'react-icons/fa';
 
+// 1. IMPORT CartProvider and useCart (ONLY ONCE)
 import { CartProvider, useCart } from './context/CartContext';
 
 import Home from './components/Home';
@@ -212,26 +213,12 @@ import Todo from './components/Todo';
 import Map from './components/Map';
 import Profile from './components/Profile';
 import Cart from './components/Cart';
-import Checkout from './components/Checkout'; // 1. Import Checkout
-import OrderConfirmation from './components/OrderConfirmation'; // 2. Import OrderConfirmation
+import Checkout from './components/Checkout';
+import OrderConfirmation from './components/OrderConfirmation';
 
 function App() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
-  
-  if (loading) {
-        return <div className="loading-screen">Loading...</div>;
-      }
-
-      if (!user) {
-        return <Login />;
-      }
-
-      return (
-        <CartProvider>
-          <SuperApp user={user} />
-        </CartProvider>
-      );
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
@@ -256,6 +243,7 @@ function App() {
     return <Login />;
   }
 
+  // 2. WRAP THE APP IN THE PROVIDER
   return (
     <CartProvider>
       <SuperApp user={user} />
@@ -265,7 +253,7 @@ function App() {
 
 const SuperApp = ({ user }) => {
   const [activeApp, setActiveApp] = useState('home');
-  const { cartItems } = useCart();
+  const { cartItems } = useCart(); // 3. Get cartItems
 
   const cartItemCount = cartItems.reduce((count, item) => count + item.quantity, 0);
 
@@ -273,7 +261,7 @@ const SuperApp = ({ user }) => {
     signOut(auth).catch((error) => console.error("Logout Error:", error));
   };
 
-  // 3. This function now handles the complete e-commerce flow
+  // 4. This is the complete render function
   const renderActiveApp = () => {
     switch (activeApp) {
       case 'news': return <News />;
