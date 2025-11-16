@@ -194,13 +194,11 @@ import React, { useState, useEffect } from 'react';
 import { auth, db } from './firebase';
 import { onAuthStateChanged, signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
-
 import './App.css';
 import { SkeletonTheme } from 'react-loading-skeleton';
 import 'react-loading-skeleton/dist/skeleton.css';
 import Login from './components/Login';
 import { FaNewspaper, FaStore, FaCloudSun, FaUtensils, FaSignOutAlt, FaListCheck, FaMapMarkedAlt, FaUserCircle, FaHome, FaShoppingCart } from 'react-icons/fa';
-
 import Home from './components/Home';
 import News from './components/News';
 import Store from './components/Store';
