@@ -10,3 +10,47 @@
   border-radius: 8px;
   box-shadow: 0 2px 5px rgba(0,0,0,0.1);
 }
+
+
+/* src/components/Map.css */
+
+.map-wrapper {
+  text-align: center;
+  padding: 10px;
+}
+
+.map-header {
+  margin-bottom: 15px;
+}
+
+.map-header h2 {
+  margin: 0 0 5px 0;
+  color: var(--text-primary, #ffffff); /* Using your dark mode variable if you have one */
+}
+
+.error-text {
+  color: #ff6b6b;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.loading-text {
+  color: #fca311; /* Matching the yellow/amber from your Figma design */
+  font-size: 0.9rem;
+  margin: 0;
+  animation: pulse 1.5s infinite;
+}
+
+.map-container {
+  height: 65vh;
+  width: 100%;
+  border-radius: 12px; /* Slightly rounder edges to match modern apps */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  z-index: 0; /* Prevents map from rendering over your Navbar */
+}
+
+@keyframes pulse {
+  0% { opacity: 0.5; }
+  50% { opacity: 1; }
+  100% { opacity: 0.5; }
+}
