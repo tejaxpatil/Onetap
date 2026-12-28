@@ -1,76 +1,8 @@
-/* src/components/Login.css */
-
-.login-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 100vh;
-  background-color: #f4f7fa;
-}
-
-.login-box {
-  background: white;
-  padding: 40px;
-  border-radius: 10px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 400px;
-  text-align: center;
-}
-
-.login-box h2 {
-  margin-bottom: 25px;
-  color: #333;
-}
-
-.input-group {
-  margin-bottom: 20px;
-  text-align: left;
-}
-
-.input-group label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 500;
-  color: #555;
-}
-
-.input-group input {
-  width: 100%;
-  padding: 10px;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 16px;
-}
-
-.auth-button {
-  width: 100%;
-  padding: 12px;
-  background-color: #007bff;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.auth-button:hover {
-  background-color: #0056b3;
-}
-
-.toggle-button {
-  background: none;
-  border: none;
-  color: #007bff;
-  cursor: pointer;
-  margin-top: 20px;
-  font-size: 14px;
-}
-
-.error-message {
-  color: #dc3545;
-  margin-bottom: 15px;
-  font-size: 14px;
-}
+.login-container{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.login-box{width:100%;max-width:400px;padding:40px 28px;text-align:center;border:1px solid #6B587C;border-radius:24px;background:linear-gradient(150deg,#6B587C66,#3a3442);box-shadow:0 24px 60px #0008;animation:rise .6s ease backwards}
+.login-box h2{margin:0 0 24px;color:#F3BF4C}
+.input-group{margin-bottom:18px;text-align:left}.input-group label{display:block;margin-bottom:6px;color:#cfc6da}
+.input-group input{width:100%;padding:12px 14px;font-size:16px;border:1px solid #6B587C;border-radius:10px;background:#2C2830;color:#f1eef7}
+.auth-button{width:100%;padding:13px;border:0;border-radius:10px;background:#F3BF4C;color:#2C2830;font-size:16px;font-weight:600}
+.toggle-button{margin-top:20px;border:0;background:none;color:#F3BF4C;font-size:14px}
+.error-message{margin-bottom:15px;color:#ff9d9a;font-size:14px}
