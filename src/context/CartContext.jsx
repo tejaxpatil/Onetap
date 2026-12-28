@@ -1,24 +1,31 @@
-// src/context/CartContext.js
-
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext, useEffect } from 'react';
 
 const CartContext = createContext();
 
 export const useCart = () => useContext(CartContext);
 
 export const CartProvider = ({ children }) => {
-  const [cartItems, setCartItems] = useState([]);
+  // 1. Initialize state by checking LocalStorage first
+  const [cartItems, setCartItems] = useState(() => {
+    const savedCart = localStorage.getItem('onetap_cart');
+    return savedCart ? JSON.parse(savedCart) : [];
+  });
+
+  // 2. Automatically sync to LocalStorage whenever cartItems changes
+  useEffect(() => {
+    localStorage.setItem('onetap_cart', JSON.stringify(cartItems));
+  }, [cartItems]);
 
   const addToCart = (product) => {
     setCartItems(prevItems => {
       const existingItem = prevItems.find(item => item.id === product.id);
       if (existingItem) {
-        // Increase quantity
+        // Increase quantity if already in cart
         return prevItems.map(item =>
           item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
         );
       }
-      // Add new item
+      // Add new item with quantity 1
       return [...prevItems, { ...product, quantity: 1 }];
     });
   };

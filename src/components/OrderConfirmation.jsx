@@ -1,5 +1,3 @@
-// src/components/OrderConfirmation.js
-
 import React from 'react';
 import { FaCheckCircle } from 'react-icons/fa';
 import './OrderConfirmation.css';

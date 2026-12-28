@@ -1,5 +1,4 @@
-// src/components/ProductDetail.js
-
+import { inr, toINR, unitINR } from '../../shared/price';
 import React, { useState } from 'react';
 import { FaArrowLeft, FaStar } from 'react-icons/fa';
 import { useCart } from '../context/CartContext'; // 1. IMPORT THE CART HOOK
@@ -36,12 +35,12 @@ const ProductDetail = ({ product, onBack }) => {
           <h2>{product.title}</h2>
           <p className="product-description">{product.description}</p>
           <div className="product-rating-detail">
-            <FaStar color="#ffc107" />
+            <FaStar color="#F3BF4C" />
             <span>{product.rating}</span>
           </div>
           <div className="product-price-container-detail">
-            <p className="product-price-detail">${(product.price * (1 - product.discountPercentage / 100)).toFixed(2)}</p>
-            <p className="product-price-original-detail">${product.price.toFixed(2)}</p>
+            <p className="product-price-detail">{inr(unitINR(product))}</p>
+            <p className="product-price-original-detail">{inr(toINR(product.price))}</p>
             <span className="discount-badge">{product.discountPercentage}% OFF</span>
           </div>
           
@@ -52,6 +51,8 @@ const ProductDetail = ({ product, onBack }) => {
           
         </div>
       </div>
+      <h3>Reviews</h3>
+      {product.reviews?.map((r, n) => <p key={n}><strong>{'★'.repeat(r.rating)}</strong> {r.comment} ({r.reviewerName})</p>)}
     </div>
   );
 };
