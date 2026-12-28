@@ -1,4 +1,5 @@
 # Onetap
+**Live demo:** https://onetap-lime.vercel.app
 
 A full-stack everyday-life app: shop, track spending, plan tasks, read the news, check the weather, find recipes and get directions, behind one login.
 
